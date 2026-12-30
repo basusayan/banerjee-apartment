@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Banerjee Apartment - Phase 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..700&family=Anek+Latin:wdth,wght@75..125,400..700&display=swap">
+<style>
+:root{--ink:#17302a;--soft:#55685f;--rule:#d3dcd6;--page:#f6f8f6;--paper:#fff;--shutter:#1a6149;--shutter2:#124a37;--oxide:#97301f;--plate:#1d4f91;--okbg:#dcefe4;--nobg:#f9e3dd;--partbg:#fbeabf;--part:#6e4a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.4 "Anek Latin","Anek Bangla",Roboto,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--plate);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{min-height:46px;padding:10px 20px;border-radius:6px;font-weight:600;white-space:nowrap}
+.btn.fill{background:var(--shutter);color:#fff}.btn.fill:hover{background:var(--shutter2)}
+.btn.line{box-shadow:inset 0 0 0 1.5px var(--shutter);color:var(--shutter)}.btn.line:hover{background:var(--okbg)}
+.btn.text{padding:10px 12px;color:var(--shutter)}
+.btn.danger{color:var(--oxide);margin-right:auto;padding-left:0}
+.btn:disabled{opacity:.55;cursor:default}
+header{background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:3}
+header .wrap{display:flex;align-items:center;gap:32px;min-height:64px}
+h1{font-size:21px;font-weight:700;font-stretch:110%;line-height:1.15}
+#tabs{display:flex;gap:24px;flex:1}
+#tabs button{height:64px;font-weight:500;color:var(--soft);border-bottom:3px solid transparent;border-top:3px solid transparent}
+#tabs button[aria-current=true]{color:var(--ink);border-bottom-color:var(--oxide)}
+#lang{min-height:40px;padding:8px 14px 5px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--shutter);color:var(--shutter);font-weight:600;white-space:nowrap}#lang:hover{background:var(--okbg)}
+header .wrap{column-gap:24px}
+:lang(bn) .hand{letter-spacing:0}
+#auth{color:var(--shutter);font-weight:600;min-height:44px;white-space:nowrap}
+main.wrap{padding-top:28px;padding-bottom:64px}
+.hello{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:start}
+.dues{background:var(--paper);border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.when{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 8px}
+.when h2,.yearpick h2{font-size:24px;font-weight:700;font-stretch:112%;line-height:1.1}
+.step{width:44px;height:44px;border-radius:6px;display:grid;place-items:center}
+.step:hover:not(:disabled){background:var(--okbg)}.step:disabled{opacity:.25;cursor:default}
+.step svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.flat{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 20px 9px;border-top:1px solid var(--rule);min-height:66px}
+.flat .n{color:var(--soft);overflow:hidden}.flat b{display:block;font-weight:600;overflow-wrap:anywhere}
+.flat small{display:block;font-size:15px;color:var(--soft)}.flat small.older{color:var(--oxide);font-weight:500}.flat small.clear{color:var(--shutter);font-weight:600}
+.tag{padding:5px 11px 3px;border-radius:4px;font-size:15px;font-weight:600;white-space:nowrap}
+.pay{min-width:56px;min-height:44px;padding:3px 11px 0;white-space:nowrap;color:var(--shutter);font-weight:600;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--shutter)}.pay:hover{background:var(--okbg)}
+.foot{border-top:2px solid var(--ink);padding:14px 20px 11px;display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;font-weight:600}
+.cash>p{color:var(--soft)}
+.hand{font-size:clamp(46px,6vw,68px);font-weight:700;font-stretch:120%;line-height:1.05;margin:2px 0 18px;letter-spacing:-.02em}
+.sums{margin:0 0 24px;border-top:2px solid var(--ink)}
+.sums div{display:flex;justify-content:space-between;padding:11px 0 9px;border-bottom:1px solid var(--rule)}
+.sums dd{margin:0;font-weight:600}
+.sums .tot{border-bottom:4px double var(--ink);font-weight:700}
+.prev{margin-top:28px;padding:16px 20px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+.prev h3{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:18px;font-weight:700}
+.prev h3 button{color:var(--shutter);font-weight:600;font-size:16px;min-height:44px;margin:-8px 0}
+.prev dl{margin:8px 0 0}.prev dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0 5px;border-top:1px solid var(--rule);font-size:16px}
+.prev dd{margin:0;font-weight:600}.prev .end{font-weight:700;border-top:1.5px solid var(--ink)}.prev p{color:var(--soft);font-size:16px;margin-top:4px}
+.do{display:grid;grid-template-columns:1fr 1fr;gap:10px}.do .wide{grid-column:1/-1}
+.book{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;background:var(--paper);border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.book section{padding:18px 24px 10px;min-width:0}.book section+section{border-left:1px solid var(--rule)}
+.book h2{display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding-bottom:10px}
+.row{display:grid;grid-template-columns:54px minmax(0,1fr) auto auto;gap:12px;align-items:start;padding:12px 0 10px;border-top:1px solid var(--rule)}
+.row .d,.row small,.hint{color:var(--soft);font-size:15px}
+.row small{display:block}.row b{font-weight:600}.row .t{overflow-wrap:anywhere}
+.row .edit{color:var(--shutter);font-weight:600;min-width:44px;min-height:44px;margin:-10px 0 -10px 0;white-space:nowrap;text-align:right}
+.none{padding:14px 0 18px;border-top:1px solid var(--rule);color:var(--soft)}
+.yearpick{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.sheet{overflow-x:auto;background:var(--paper);border:1px solid var(--rule);border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 4px;border-bottom:1px solid var(--rule);text-align:center;white-space:nowrap;font-weight:500}
+th:first-child{text-align:left;position:sticky;left:0;background:var(--paper);padding:7px 14px 7px 18px;font-weight:600;z-index:1}
+td:last-child,th:last-child{padding-right:18px;text-align:right;font-weight:700}
+.cell{display:inline-grid;place-items:center;min-width:54px;min-height:38px;padding:3px 6px 0;border-radius:3px;font-weight:600}
+.ok{background:var(--okbg);color:var(--shutter2)}.half{background:var(--partbg);color:var(--part)}.no{background:var(--nobg);color:var(--oxide)}
+button.cell:hover{box-shadow:inset 0 0 0 2px currentColor}
+.key{display:flex;gap:20px;margin-top:14px;flex-wrap:wrap;color:var(--soft);font-size:15px}.key i{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:7px;vertical-align:-3px}
+label{display:block;font-weight:500;font-size:16px;margin-bottom:16px}
+input,select{display:block;width:100%;min-height:48px;margin-top:5px;padding:9px 12px 7px;border:1.5px solid #8a9b92;border-radius:6px;background:#fff;font-size:17px;font-weight:400}
+input:focus,select:focus{border-color:var(--shutter);outline:2px solid var(--shutter);outline-offset:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#setup{max-width:960px}#setup h2{font-size:24px;font-weight:700;margin:0 0 16px}#setup h2+.hint{margin:-10px 0 16px}
+#setup fieldset{border:0;border-top:2px solid var(--ink);margin:0 0 36px;padding:20px 0 0}
+.mrow{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr) 110px 120px;gap:12px}.mrow label{margin-bottom:12px}
+.mrow:not(.first) label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+dialog{border:0;border-radius:8px;padding:24px;width:min(500px,calc(100vw - 20px));max-height:94vh;overflow:auto;color:var(--ink)}
+dialog::backdrop{background:#0e211cb3}
+dialog h2{font-size:25px;font-weight:700;margin-bottom:18px}
+.big{font-size:30px;font-weight:700;font-stretch:112%;padding:9px 14px 5px}
+.lab{font-weight:500;font-size:16px;margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;max-height:152px;overflow:auto;padding:3px}
+.chips button,.swap button{min-height:42px;padding:8px 13px 6px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #8a9b92;font-size:16px;font-weight:500}
+.chips button[aria-pressed=true],.swap button[aria-pressed=true]{background:var(--shutter);box-shadow:none;color:#fff}
+.split{background:var(--page);border-radius:6px;padding:13px 16px 11px;margin-bottom:18px}
+.split h3{font-size:16px;font-weight:600;margin-bottom:5px}
+.split div.ln{display:grid;grid-template-columns:minmax(0,1fr) auto 104px;gap:10px;padding:5px 0}
+.split .ln span{text-align:right;color:var(--soft);font-size:15px}.split .ln b{text-align:right;order:0}
+.swap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:9px}.swap button{background:#fff}
+.err{color:var(--oxide);font-weight:500;margin:0 0 12px}.err:empty{display:none}
+.acts{display:flex;justify-content:flex-end;gap:6px;position:sticky;bottom:-24px;margin:0 -24px -24px;padding:12px 24px 16px;background:var(--paper);border-top:1px solid var(--rule)}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 20px 11px;border-radius:6px;max-width:90vw;z-index:9}#toast:empty{display:none}
+@media(max-width:820px){
+.wrap{padding:0 16px}header{position:static}header .wrap{flex-wrap:wrap;gap:0 16px;padding-top:4px}#tabs{gap:16px}#auth{font-size:15px}h1{flex:1 0 100%;padding:8px 0 2px}#tabs{flex:1}#tabs button{height:46px}
+main.wrap{padding-top:0;padding-bottom:40px}.hello{grid-template-columns:minmax(0,1fr);gap:0}.cash{order:-1;padding:20px 0 24px}.dues{margin:0 -16px;border-left:0;border-right:0}.when{padding:10px 6px 8px}.flat{padding:11px 16px 9px;grid-template-columns:22px minmax(0,1fr) auto auto;gap:10px}.foot{padding:14px 16px 11px}
+.book{grid-template-columns:minmax(0,1fr);margin:28px -16px 0;border-left:0;border-right:0}.book section{padding:16px 16px 8px}.book section+section{border-left:0;border-top:2px solid var(--ink)}
+.yearpick,#setup{padding-top:20px}.sheet{margin:0 -16px;border-left:0;border-right:0}
+.mrow{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px;border-bottom:1px solid var(--rule);padding:12px 0 2px}.mrow label:nth-child(1){grid-column:1}.mrow label:nth-child(2){grid-column:2/-1}.mrow label:nth-child(3){grid-column:1/-1}.mrow label:nth-child(4){grid-column:1/3}.mrow label:nth-child(5){grid-column:3/-1}
+.mrow:not(.first) label span{position:static;width:auto;height:auto;clip-path:none}
+dialog{padding:20px 16px}.acts{bottom:-20px;margin:0 -16px -20px;padding:10px 16px 14px}.split div.ln{grid-template-columns:minmax(0,1fr) auto 92px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1 id="title">Flat Maintenance</h1><nav id="tabs" aria-label="Pages"></nav><button id="lang" lang="bn">বাংলা</button><button id="auth">Admin sign in</button></div></header>
+<main class="wrap" id="main"><p class="none" id="load">Loading the register…</p></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+function addMonths(ym, n) {
+  const t = Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5)) - 1 + n;
+  return Math.floor(t / 12) + '-' + ('0' + (t % 12 + 1)).slice(-2);
+}
+function monthLabel(ym) {
+  if (ym === '0000-00') return 'Old dues';
+  return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(ym.slice(5)) - 1] + ' ' + ym.slice(0, 4);
+}
+function rateFor(data, member, month) {
+  if (month === '0000-00') return data.members.filter(function (m) { return m.id === member; })[0].old;
+  const mine = data.rates.filter(function (r) { return r.member === member; }).sort(function (a, b) { return a.from < b.from ? -1 : 1; });
+  if (!mine.length) return 0;
+  const past = mine.filter(function (r) { return r.from <= month; });
+  return (past.length ? past[past.length - 1] : mine[0]).amount;
+}
+function paidFor(data, member, month) {
+  return round2(data.payments.reduce(function (s, p) { return p.member === member && p.month === month ? s + p.amount : s; }, 0));
+}
+function dueLeft(data, member, month) {
+  return Math.max(0, round2(rateFor(data, member, month) - paidFor(data, member, month)));
+}
+function totalDue(data, member, upTo) {
+  let sum = dueLeft(data, member, '0000-00');
+  for (let m = data.settings.startMonth; m <= upTo; m = addMonths(m, 1)) sum += dueLeft(data, member, m);
+  return round2(sum);
+}
+function inHandNow(data) {
+  const add = function (s, x) { return s + x.amount; };
+  return round2(data.settings.opening + data.payments.reduce(add, 0) - data.expenses.reduce(add, 0));
+}
+function withoutReceipt(data, receipt) {
+  return Object.assign({}, data, { payments: data.payments.filter(function (p) { return p.receipt !== receipt; }) });
+}
+function openMonths(data, member) {
+  const list = dueLeft(data, member, '0000-00') > 0 ? ['0000-00'] : [];
+  const end = addMonths(data.today.slice(0, 7), 12);
+  for (let m = data.settings.startMonth; m <= end; m = addMonths(m, 1)) if (dueLeft(data, member, m) > 0) list.push(m);
+  return list;
+}
+function allocate(data, member, chosen, amount, olderFirst) {
+  const picked = chosen.slice().sort(), newest = picked[picked.length - 1] || '';
+  const rest = openMonths(data, member).filter(function (m) { return picked.indexOf(m) < 0; });
+  const older = rest.filter(function (m) { return m < newest; }), later = rest.filter(function (m) { return m > newest; });
+  let left = amount;
+  const parts = [];
+  picked.concat(olderFirst ? older.concat(later) : later.concat(older)).forEach(function (m) {
+    const take = Math.min(left, dueLeft(data, member, m));
+    if (take > 0) { parts.push({ month: m, amount: round2(take) }); left = round2(left - take); }
+  });
+  if (left > 0) throw new Error('This is Rs ' + left + ' more than all dues and the next 12 months together. Check the amount.');
+  return parts.sort(function (a, b) { return a.month < b.month ? -1 : 1; });
+}
+function monthReport(data, month) {
+  const sum = function (list, key) { return round2(list.reduce(function (s, x) { return s + x[key || 'amount']; }, 0)); };
+  const before = function (x) { return x.date.slice(0, 7) < month; };
+  const during = function (x) { return x.date.slice(0, 7) === month; };
+  const byDate = function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; };
+  const payments = data.payments.filter(during).sort(byDate);
+  const expenses = data.expenses.filter(during).sort(byDate);
+  const opening = round2(data.settings.opening + sum(data.payments.filter(before)) - sum(data.expenses.filter(before)));
+  const members = data.members.map(function (m) {
+    return { id: m.id, flat: m.flat, name: m.name, payable: rateFor(data, m.id, month), paid: paidFor(data, m.id, month), due: dueLeft(data, m.id, month), totalDue: totalDue(data, m.id, month) };
+  });
+  const received = sum(payments), spent = sum(expenses);
+  return {
+    opening: opening, received: received, spent: spent, closing: round2(opening + received - spent),
+    payments: payments, expenses: expenses, members: members,
+    payable: sum(members, 'payable'), paid: sum(members, 'paid'), due: sum(members, 'due'), totalDue: sum(members, 'totalDue')
+  };
+}
+function reportHtml(data, month, x) {
+  const r = monthReport(data, month), who = {};
+  data.members.forEach(function (m) { who[m.id] = m; });
+  const e = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  const d = function (s) { return x.dg(s.split('-').reverse().join('-')); };
+  const table = function (heads, rows, right, last) {
+    const line = function (cells, tag, cls) {
+      return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + cells.map(function (c, i) { return '<' + tag + ' align="' + (right.indexOf(i) >= 0 ? 'right' : 'left') + '">' + e(typeof c === 'number' ? x.num(c) : c) + '</' + tag + '>'; }).join('') + '</tr>';
+    };
+    return '<table>' + (heads ? line(heads.map(function (h) { return x.t(h); }), 'th') : '') + rows.map(function (c) { return line(c, 'td'); }).join('') + (last ? line(last, 'td', 'sum') : '') + '</table>';
+  };
+  const name = function (id) { return who[id] ? x.name(who[id]) : ''; };
+  let h = '<style>.rep{font-family:"Anek Latin","Anek Bangla",Arial,sans-serif;font-size:13px;line-height:1.4;color:#17302a;font-weight:400}.rep h1{font-size:25px;font-weight:700;margin:0;font-stretch:100%}.rep h2{font-size:16px;font-weight:700;margin:22px 0 6px;display:block;padding:0}' +
+    '.rep p{margin:3px 0;color:#55685f;font-size:13px}.rep table{width:100%;border-collapse:collapse;font-size:13px}.rep th{background:#e3ece7;border-top:2px solid #17302a;font-weight:700}.rep th,.rep td{padding:6px 8px;border-bottom:1px solid #d3dcd6;white-space:normal;position:static}' +
+    '.rep td{font-weight:400}.rep th[align=left],.rep td[align=left]{text-align:left}.rep th[align=right],.rep td[align=right]{text-align:right}.rep .sum td{font-weight:700;border-top:2px solid #17302a;border-bottom:2px solid #17302a}</style><div class="rep">';
+  h += '<h1>' + e(x.title) + '</h1><p>' + e(x.t('Maintenance report for {m}', { m: x.month(month) })) + '</p><p>' + e(x.t('Prepared on {d}. All amounts in rupees.', { d: d(data.today) })) + '</p>';
+  h += '<h2>' + x.t('In-hand amount') + '</h2>' + table(null, [[x.t('Opening balance'), r.opening], [x.t('Received during the month'), r.received], [x.t('Spent during the month'), r.spent]], [1], [x.t('Closing balance in hand'), r.closing]);
+  h += '<h2>' + e(x.t('Maintenance for {m}', { m: x.month(month) })) + '</h2>' + table(['Flat', 'Member', 'Payable', 'Paid amount', 'Due', 'Total due till this month'],
+    r.members.map(function (m) { return [x.dg(m.flat), name(m.id), m.payable, m.paid, m.due, m.totalDue]; }), [2, 3, 4, 5], ['', x.t('Total'), r.payable, r.paid, r.due, r.totalDue]);
+  h += '<p>' + e(x.t('Paid and due figures include everything recorded up to {d}.', { d: d(data.today) })) + '</p>';
+  h += '<h2>' + x.t('Payments received during the month') + '</h2>' + (r.payments.length ? table(['Date', 'Receipt', 'Flat', 'Member', 'For month', 'Mode', 'Amount'],
+    r.payments.map(function (p) { return [d(p.date), p.receipt, x.dg((who[p.member] || {}).flat || ''), name(p.member), x.month(p.month), x.t(p.mode), p.amount]; }), [6], [x.t('Total'), '', '', '', '', '', r.received]) : '<p>' + x.t('None recorded.') + '</p>');
+  h += '<h2>' + x.t('Expenses during the month') + '</h2>' + (r.expenses.length ? table(['Date', 'Category', 'Description', 'Paid to', 'Mode', 'Amount'],
+    r.expenses.map(function (y) { return [d(y.date), x.t(y.category), y.description, y.paidTo, x.t(y.mode), y.amount]; }), [5], [x.t('Total'), '', '', '', '', r.spent]) : '<p>' + x.t('None recorded.') + '</p>');
+  return h + '</div>';
+}
+
+const BN = {
+  'Month': 'মাস', 'Year': 'বছর', 'Setup': 'সেটআপ', 'Admin sign in': 'অ্যাডমিন সাইন ইন', 'Sign out': 'সাইন আউট', 'Sign in': 'সাইন ইন', 'PIN': 'পিন',
+  'Previous month': 'আগের মাস', 'Next month': 'পরের মাস', 'Previous year': 'আগের বছর', 'Next year': 'পরের বছর',
+  '{a} of {b} paid': '{b} জনের মধ্যে {a} জন দিয়েছেন', '{a} of {b}': '{b} জনের মধ্যে {a} জন', '{x} to collect for this month': 'এই মাসে আদায় বাকি {x}', 'Nothing left to collect': 'আর কিছু আদায় বাকি নেই',
+  'In hand now': 'এখন হাতে আছে', 'Opening balance': 'শুরুর ব্যালেন্স', 'Opening balance, 1 {m}': 'শুরুর ব্যালেন্স, ১ {m}', 'Closing balance': 'শেষ ব্যালেন্স', 'Received': 'আদায়', 'Spent': 'খরচ',
+  'Add payment': 'পেমেন্ট যোগ করুন', 'Add expense': 'খরচ যোগ করুন', 'Download report': 'রিপোর্ট ডাউনলোড করুন', 'Preparing…': 'তৈরি হচ্ছে…', 'Report downloaded': 'রিপোর্ট ডাউনলোড হয়েছে',
+  'Paid': 'পরিশোধিত', 'Part paid': 'আংশিক', 'Due': 'বাকি', 'No amount set': 'টাকা ঠিক করা নেই', 'Pay': 'জমা নিন', 'Edit': 'বদলান', 'View': 'দেখুন',
+  '{m}: {a} paid, {b} due': '{m}: {a} দিয়েছেন, {b} বাকি', '{m} due: {x}': '{m}: {x} বাকি', '{m} paid: {x}': '{m}: {x} দিয়েছেন', 'No dues': 'কোনো বাকি নেই', '{x} paid ahead': '{x} অগ্রিম', 'Before {m}: {x} due': '{m}-এর আগের বাকি: {x}', 'For {m}': '{m}-এর জন্য', 'Paid to {x}': '{x}-কে দেওয়া',
+  'No payments recorded this month.': 'এই মাসে কোনো পেমেন্ট লেখা হয়নি।', 'No expenses recorded this month.': 'এই মাসে কোনো খরচ লেখা হয়নি।',
+  'Previous month, {m}': 'আগের মাস, {m}', 'Members paid': 'কতজন দিয়েছেন', 'Still due for {m}': '{m}-এর বাকি',
+  'The register starts in {a}, so there are no entries for {b}.': 'হিসাব শুরু হয়েছে {a} থেকে, তাই {b}-এর কোনো হিসাব নেই।', 'It closed with {x} in hand.': 'মাস শেষে হাতে ছিল {x}।',
+  'Member': 'সদস্য', 'Old dues': 'পুরনো বাকি', 'Total due': 'মোট বাকি',
+  'Building or society name': 'বিল্ডিং বা সোসাইটির নাম', 'Name in Bengali': 'বাংলায় নাম', 'Register starts from': 'হিসাব শুরু', 'In hand on day 1 (₹)': 'প্রথম দিনে হাতে ছিল (₹)', 'Members': 'সদস্যরা',
+  'Old dues: enter only what was unpaid before {m}. Do not include {m}, because the app adds it by itself.': 'পুরনো বাকি: শুধু {m}-এর আগের বাকি টাকা লিখুন। {m}-এর টাকা ধরবেন না, অ্যাপ নিজেই সেটা যোগ করে।',
+  'Flat': 'ফ্ল্যাট', 'Name': 'নাম', 'Monthly (₹)': 'মাসিক (₹)', 'Old dues (₹)': 'পুরনো বাকি (₹)', 'If you changed a monthly amount, it applies from': 'মাসিক টাকা বদলালে, কবে থেকে চালু হবে', 'Save setup': 'সেটআপ সেভ করুন',
+  'Edit payment {x}': 'পেমেন্ট {x} বদলান', 'Edit expense': 'খরচ বদলান', 'Amount received (₹)': 'কত টাকা পেলেন (₹)', 'Paying for': 'কোন মাসের জন্য', 'Received on': 'কবে পেলেন', 'Paid by': 'কীভাবে দেওয়া', 'Note (optional)': 'নোট (না দিলেও চলবে)',
+  'Save payment': 'পেমেন্ট সেভ করুন', 'Save expense': 'খরচ সেভ করুন', 'Cancel': 'বাতিল', 'Delete': 'মুছুন', 'Tap again to delete': 'মুছতে আবার চাপুন',
+  'How {x} is adjusted': '{x} যেভাবে ভাগ হবে', '{x} still due': '{x} বাকি থাকবে', 'Paid in full': 'পুরো পরিশোধ', 'Extra {x} goes to': 'বাড়তি {x} যাবে', 'Older dues': 'পুরনো বাকিতে', 'Next months': 'পরের মাসে', 'Nothing is due for this member.': 'এই সদস্যের কিছু বাকি নেই।',
+  'What was it for': 'কীসের খরচ', 'Amount (₹)': 'টাকা (₹)', 'Date': 'তারিখ', 'Category': 'ধরন', 'Paid to (optional)': 'কাকে দিলেন (না দিলেও চলবে)',
+  'Cash': 'নগদ', 'UPI': 'ইউপিআই', 'Bank transfer': 'ব্যাঙ্ক ট্রান্সফার', 'Cheque': 'চেক',
+  'Electricity': 'বিদ্যুৎ', 'Water': 'জল', 'Cleaning': 'সাফাই', 'Security': 'নিরাপত্তা', 'Lift': 'লিফট', 'Repairs': 'মেরামত', 'Staff salary': 'কর্মীর বেতন', 'Other': 'অন্যান্য',
+  'Payment saved': 'পেমেন্ট সেভ হয়েছে', 'Payment deleted': 'পেমেন্ট মোছা হয়েছে', 'Expense saved': 'খরচ সেভ হয়েছে', 'Expense deleted': 'খরচ মোছা হয়েছে', 'Setup saved': 'সেটআপ সেভ হয়েছে',
+  'First enter each flat’s monthly amount here.': 'আগে এখানে প্রতিটি ফ্ল্যাটের মাসিক টাকা লিখুন।', 'Your sign-in has expired. Sign in again.': 'সাইন ইনের মেয়াদ শেষ। আবার সাইন ইন করুন।', 'The register could not load.': 'হিসাব খোলা গেল না।',
+  'The report could not be made. Check the internet connection and try again.': 'রিপোর্ট তৈরি করা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।',
+  'That PIN is not right.': 'পিন ঠিক নয়।', 'Too many wrong attempts. Try again in 15 minutes.': 'অনেকবার ভুল পিন দেওয়া হয়েছে। ১৫ মিনিট পরে চেষ্টা করুন।', 'No PIN is set yet. Set it from the Maintenance menu in the Google Sheet.': 'এখনও পিন ঠিক করা হয়নি। গুগল শিটের Maintenance মেনু থেকে পিন ঠিক করুন।',
+  'Enter an amount above zero.': 'শূন্যের বেশি টাকা লিখুন।', 'The date cannot be in the future.': 'ভবিষ্যতের তারিখ দেওয়া যাবে না।', 'Choose a valid date.': 'ঠিক তারিখ দিন।', 'Write what the expense was for.': 'কীসের খরচ তা লিখুন।',
+  'Another change is being saved. Try again in a moment.': 'আরেকটি বদল সেভ হচ্ছে। একটু পরে চেষ্টা করুন।', 'The dues changed while this form was open. Refresh and enter the payment again.': 'এর মধ্যে বাকির হিসাব বদলে গেছে। পেজ রিফ্রেশ করে আবার লিখুন।',
+  'The starting month cannot be in the future.': 'শুরুর মাস ভবিষ্যতের হতে পারে না।', 'Enter the opening balance as a number.': 'শুরুর ব্যালেন্স সংখ্যায় লিখুন।', 'Every flat needs a flat number and a name.': 'প্রতিটি ফ্ল্যাটের নম্বর ও নাম দিতে হবে।',
+  'This is Rs {x} more than all dues and the next 12 months together. Check the amount.': 'সব বাকি আর আগামী ১২ মাস মিলিয়েও {x} টাকা বেশি হচ্ছে। টাকার অঙ্ক দেখে নিন।',
+  'Maintenance report for {m}': '{m}-এর রক্ষণাবেক্ষণ রিপোর্ট', 'Prepared on {d}. All amounts in rupees.': 'তৈরির তারিখ {d}। সব হিসাব টাকায়।', 'In-hand amount': 'হাতে থাকা টাকা', 'Received during the month': 'এই মাসে আদায়', 'Spent during the month': 'এই মাসে খরচ', 'Closing balance in hand': 'মাস শেষে হাতে',
+  'Maintenance for {m}': '{m}-এর মেইনটেন্যান্স', 'Payable': 'দেয়', 'Paid amount': 'দিয়েছেন', 'Total': 'মোট', 'Total due till this month': 'এ পর্যন্ত মোট বাকি', 'Paid and due figures include everything recorded up to {d}.': 'দেওয়া ও বাকির হিসাবে {d} পর্যন্ত লেখা সব পেমেন্ট ধরা আছে।',
+  'Payments received during the month': 'এই মাসে পাওয়া পেমেন্ট', 'Expenses during the month': 'এই মাসের খরচ', 'Receipt': 'রসিদ', 'For month': 'কোন মাসের', 'Mode': 'মাধ্যম', 'Amount': 'টাকা', 'Description': 'বিবরণ', 'Paid to': 'কাকে', 'None recorded.': 'কিছু লেখা নেই।'
+};
+const BN_MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+const BN_SHORT = ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রি', 'মে', 'জুন', 'জুলা', 'আগ', 'সেপ্টে', 'অক্টো', 'নভে', 'ডিসে'];
+let lang = 'en';
+let D = null, token = '', admin = false, tab = 'month', month = '', year = '';
+const $ = function (id) { return document.getElementById(id); };
+const esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+const dg = function (x) { return lang === 'bn' ? String(x).replace(/[0-9]/g, function (c) { return '০১২৩৪৫৬৭৮৯'[c]; }) : String(x); };
+const t = function (key, v) { return (lang === 'bn' && BN[key] || key).replace(/\{(\w)\}/g, function (_, k) { return v[k]; }); };
+const num = function (n) { return dg((n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })); };
+const rs = function (n) { return num(n).replace(/^(−?)/, '$1₹'); };
+const mon = function (m) { return lang === 'bn' ? BN_MONTHS[Number(m.slice(5)) - 1] : monthLabel(m).split(' ')[0]; };
+const mon3 = function (m) { return lang === 'bn' ? BN_SHORT[Number(m.slice(5)) - 1] : monthLabel(m).slice(0, 3); };
+const ml = function (m) { return m === '0000-00' ? t('Old dues') : mon(m) + ' ' + dg(m.slice(0, 4)); };
+const day = function (d) { return dg(Number(d.slice(8))) + ' ' + mon3(d.slice(0, 7)); };
+const short = function (m) { return m === '0000-00' ? t('Old dues') : mon3(m) + ' ' + dg(m.slice(2, 4)); };
+const nm = function (m) { return lang === 'bn' ? m.nameBn : m.name; };
+const store = {
+  get: function () { try { return localStorage.getItem('mtToken') || ''; } catch (e) { return ''; } },
+  set: function (v) { try { v ? localStorage.setItem('mtToken', v) : localStorage.removeItem('mtToken'); } catch (e) {} }
+};
+function call(name) {
+  const args = [].slice.call(arguments, 1);
+  return fetch('https://script.google.com/macros/s/AKfycbwJbd8I4w84RDXMyso7vZDJltbuwmiJAn214Qx931W9hNdJ3lgyZpW1tkHSWeuX7eFR/exec', {
+    method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: name, args: args })
+  }).then(function (r) { return r.json(); }).then(function (r) {
+    if (!r.ok) throw new Error(r.error);
+    return r.value;
+  }).catch(function (e) {
+    const text = String(e.message || e).replace(/^(Uncaught )?(Error|Exception): /, '');
+    if (text.indexOf('SIGNED_OUT') >= 0) { signedOut(); throw new Error(t('Your sign-in has expired. Sign in again.')); }
+    throw new Error(err(text));
+  });
+}
+function err(text) {
+  const extra = text.match(/^This is Rs ([\d.]+) more/);
+  return extra ? t('This is Rs {x} more than all dues and the next 12 months together. Check the amount.', { x: num(Number(extra[1])) }) : t(text);
+}
+let toastTimer;
+function toast(t) { $('toast').textContent = t; clearTimeout(toastTimer); toastTimer = setTimeout(function () { $('toast').textContent = ''; }, 5000); }
+function signedOut() { token = ''; admin = false; store.set(''); if (tab === 'setup') tab = 'month'; if (D) render(); }
+
+function render() {
+  const now = D.today.slice(0, 7);
+  if (!month || month > now) month = now;
+  if (month < D.settings.startMonth) month = D.settings.startMonth;
+  if (!year) year = month.slice(0, 4);
+  document.documentElement.lang = lang;
+  $('title').textContent = lang === 'bn' ? D.settings.nameBn : D.settings.name;
+  $('lang').textContent = lang === 'bn' ? 'English' : 'বাংলা'; $('lang').lang = lang === 'bn' ? 'en' : 'bn';
+  $('auth').textContent = t(admin ? 'Sign out' : 'Admin sign in');
+  $('tabs').innerHTML = [['month', 'Month'], ['year', 'Year']].concat(admin ? [['setup', 'Setup']] : []).map(function (x) {
+    return '<button data-act="tab" data-id="' + x[0] + '" aria-current="' + (tab === x[0]) + '">' + t(x[1]) + '</button>';
+  }).join('');
+  $('main').innerHTML = tab === 'year' ? yearView() : tab === 'setup' ? setupView() : monthView();
+}
+function step(act, by, off, label) {
+  return '<button class="step" data-act="' + act + '" data-id="' + by + '" aria-label="' + t(label) + '"' + (off ? ' disabled' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (by < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg></button>';
+}
+function flatView(m) {
+  const older = round2(m.totalDue - m.due);
+  const ahead = round2(D.payments.reduce(function (s, p) { return p.member === m.id && p.month > month ? s + p.amount : s; }, 0));
+  const state = !m.payable && !m.paid ? ['', 'No amount set'] : !m.due ? ['ok', 'Paid'] : m.paid ? ['half', 'Part paid'] : ['no', 'Due'];
+  return '<div class="flat"><span class="n">' + esc(dg(m.flat)) + '</span><div><b>' + esc(nm(m)) + '</b><small>' + (!m.payable && !m.paid ? '' : m.due && m.paid ? t('{m}: {a} paid, {b} due', { m: mon(month), a: rs(m.paid), b: rs(m.due) }) : t(m.due ? '{m} due: {x}' : '{m} paid: {x}', { m: mon(month), x: rs(m.due || m.paid) })) + '</small>' + (ahead ? '<small>' + t('{x} paid ahead', { x: rs(ahead) }) + '</small>' : '') + (older ? '<small class="older">' + t('Before {m}: {x} due', { m: mon(month), x: rs(older) }) + '</small>' : m.paid && !m.due ? '<small class="clear">' + t('No dues') + '</small>' : '') + '</div>' +
+    '<span class="tag ' + state[0] + '">' + t(state[1]) + '</span>' + (admin ? '<button class="pay" data-act="pay" data-id="' + esc(m.id) + '" aria-label="' + t('Add payment') + ', ' + esc(nm(m)) + '">' + t('Pay') + '</button>' : '') + '</div>';
+}
+function prevView(r) {
+  const last = addMonths(month, -1), head = t('Previous month, {m}', { m: ml(last) });
+  if (last < D.settings.startMonth) return '<section class="prev"><h3>' + head + '</h3><p>' + t('The register starts in {a}, so there are no entries for {b}.', { a: ml(month), b: mon(last) }) + (r.opening ? ' ' + t('It closed with {x} in hand.', { x: rs(r.opening) }) : '') + '</p></section>';
+  const p = monthReport(D, last), done = p.members.filter(function (m) { return !m.due; }).length;
+  const line = function (a, b, c) { return '<div' + (c ? ' class="' + c + '"' : '') + '><dt>' + a + '</dt><dd>' + b + '</dd></div>'; };
+  return '<section class="prev"><h3>' + head + '<button data-act="month" data-id="-1">' + t('View') + '</button></h3><dl>' + line(t('Opening balance'), rs(p.opening)) + line(t('Received'), '+ ' + rs(p.received)) + line(t('Spent'), '− ' + rs(p.spent)) + line(t('Closing balance'), rs(p.closing), 'end') +
+    line(t('Members paid'), t('{a} of {b}', { a: dg(done), b: dg(p.members.length) })) + line(t('Still due for {m}', { m: mon(last) }), rs(p.due)) + '</dl></section>';
+}
+function monthView() {
+  const r = monthReport(D, month), now = D.today.slice(0, 7), who = {}, groups = {};
+  const done = r.members.filter(function (m) { return !m.due; }).length;
+  D.members.forEach(function (m) { who[m.id] = m; });
+  r.members.forEach(function (m) { m.nameBn = who[m.id].nameBn; });
+  r.payments.forEach(function (p) { (groups[p.receipt] = groups[p.receipt] || []).push(p); });
+  const keys = Object.keys(groups);
+  return '<div class="hello"><section class="dues" aria-label="' + ml(month) + '"><div class="when">' + step('month', -1, month <= D.settings.startMonth, 'Previous month') + '<h2>' + ml(month) + '</h2>' + step('month', 1, month >= now, 'Next month') + '</div>' +
+    r.members.map(flatView).join('') + '<div class="foot"><span>' + t('{a} of {b} paid', { a: dg(done), b: dg(r.members.length) }) + '</span><span>' + (r.due ? t('{x} to collect for this month', { x: rs(r.due) }) : t('Nothing left to collect')) + '</span></div></section>' +
+    '<section class="cash"><p>' + t('In hand now') + '</p><div class="hand">' + rs(inHandNow(D)) + '</div><dl class="sums"><div><dt>' + t('Opening balance, 1 {m}', { m: mon(month) }) + '</dt><dd>' + rs(r.opening) + '</dd></div><div><dt>' + t('Received') + '</dt><dd>+ ' + rs(r.received) + '</dd></div><div><dt>' + t('Spent') + '</dt><dd>− ' + rs(r.spent) + '</dd></div><div class="tot"><dt>' + t('Closing balance') + '</dt><dd>' + rs(r.closing) + '</dd></div></dl>' +
+    '<div class="do">' + (admin ? '<button class="btn fill" data-act="pay">' + t('Add payment') + '</button><button class="btn fill" data-act="exp">' + t('Add expense') + '</button>' : '') + '<button class="btn line wide" data-act="pdf">' + t('Download report') + '</button></div>' + prevView(r) + '</section></div>' +
+    '<div class="book"><section><h2><span>' + t('Received') + '</span><span>' + rs(r.received) + '</span></h2>' + (keys.length ? keys.map(function (k) {
+      const g = groups[k], p = g[0];
+      return '<div class="row"><span class="d">' + day(p.date) + '</span><div class="t"><b>' + esc(who[p.member] ? nm(who[p.member]) : '') + '</b><small>' + (g.length > 1 ? g.map(function (x) { return short(x.month) + ' ' + rs(x.amount); }).join(', ') : t('For {m}', { m: short(p.month) })) + '</small><small>' + esc(t(p.mode)) + (p.note ? ', ' + esc(p.note) : '') + '</small></div><b>' +
+        rs(round2(g.reduce(function (s, x) { return s + x.amount; }, 0))) + '</b>' + (admin ? '<button class="edit" data-act="editpay" data-id="' + esc(k) + '">' + t('Edit') + '</button>' : '') + '</div>';
+    }).join('') : '<p class="none">' + t('No payments recorded this month.') + '</p>') + '</section><section><h2><span>' + t('Spent') + '</span><span>' + rs(r.spent) + '</span></h2>' + (r.expenses.length ? r.expenses.map(function (e) {
+      return '<div class="row"><span class="d">' + day(e.date) + '</span><div class="t"><b>' + esc(e.description) + '</b><small>' + esc(t(e.category)) + ', ' + esc(t(e.mode)) + '</small>' + (e.paidTo ? '<small>' + esc(t('Paid to {x}', { x: e.paidTo })) + '</small>' : '') + '</div><b>' + rs(e.amount) + '</b>' +
+        (admin ? '<button class="edit" data-act="editexp" data-id="' + esc(e.id) + '">' + t('Edit') + '</button>' : '') + '</div>';
+    }).join('') : '<p class="none">' + t('No expenses recorded this month.') + '</p>') + '</section></div>';
+}
+function yearView() {
+  const now = D.today.slice(0, 7), first = D.settings.startMonth.slice(0, 4), last = addMonths(now, 12).slice(0, 4);
+  const months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (i) { return year + '-' + ('0' + i).slice(-2); });
+  return '<div class="yearpick">' + step('year', -1, year <= first, 'Previous year') + '<h2>' + dg(year) + '</h2>' + step('year', 1, year >= last, 'Next year') + '</div>' +
+    '<div class="sheet"><table><tr><th>' + t('Member') + '</th>' + months.map(function (m) { return '<th>' + mon3(m) + '</th>'; }).join('') + '<th>' + t('Old dues') + '</th><th>' + t('Total due') + '</th></tr>' +
+    D.members.map(function (m) {
+      return '<tr><th>' + esc(dg(m.flat)) + '. ' + esc(nm(m)) + '</th>' + months.map(function (x) {
+        const paid = paidFor(D, m.id, x), due = dueLeft(D, m.id, x);
+        if (x < D.settings.startMonth || (x > now && !paid)) return '<td></td>';
+        const cls = 'cell ' + (!due ? 'ok' : paid ? 'half' : 'no'), label = paid ? rs(paid) : due ? t('Due') : '–';
+        return '<td>' + (admin && due ? '<button class="' + cls + '" data-act="pay" data-id="' + esc(m.id) + '" data-month="' + x + '">' + label + '</button>' : '<span class="' + cls + '">' + label + '</span>') + '</td>';
+      }).join('') + '<td>' + rs(dueLeft(D, m.id, '0000-00')) + '</td><td>' + rs(totalDue(D, m.id, now)) + '</td></tr>';
+    }).join('') + '</table></div><div class="key"><span><i class="ok"></i>' + t('Paid') + '</span><span><i class="half"></i>' + t('Part paid') + '</span><span><i class="no"></i>' + t('Due') + '</span></div>';
+}
+function setupView() {
+  const field = function (label, attrs) { return '<label><span>' + t(label) + '</span><input ' + attrs + '></label>'; };
+  return '<form id="setup"><h2>' + t('Setup') + '</h2><fieldset><div class="two">' + field('Building or society name', 'name="name" maxlength="80" value="' + esc(D.settings.name) + '"') + field('Name in Bengali', 'name="nameBn" lang="bn" maxlength="80" value="' + esc(D.settings.nameBn) + '"') + '</div>' +
+    '<div class="two">' + field('Register starts from', 'type="month" name="startMonth" required value="' + D.settings.startMonth + '"') + field('In hand on day 1 (₹)', 'type="number" step="0.01" name="opening" required value="' + D.settings.opening + '"') + '</div></fieldset>' +
+    '<fieldset><h2>' + t('Members') + '</h2><p class="hint">' + t('Old dues: enter only what was unpaid before {m}. Do not include {m}, because the app adds it by itself.', { m: ml(D.settings.startMonth) }) + '</p>' + D.members.map(function (m, i) {
+      return '<div class="mrow' + (i ? '' : ' first') + '" data-member="' + esc(m.id) + '">' + field('Flat', 'maxlength="30" value="' + esc(m.flat) + '"') + field('Name', 'maxlength="80" value="' + esc(m.name) + '"') + field('Name in Bengali', 'lang="bn" maxlength="80" value="' + esc(m.nameBn) + '"') +
+        field('Monthly (₹)', 'type="number" min="0" step="0.01" value="' + rateFor(D, m.id, '9999-12') + '"') + field('Old dues (₹)', 'type="number" min="0" step="0.01" value="' + m.old + '"') + '</div>';
+    }).join('') + '</fieldset>' + (D.rates.length ? field('If you changed a monthly amount, it applies from', 'type="month" name="rateFrom" required value="' + D.today.slice(0, 7) + '"') : '') +
+    '<p class="err" role="alert"></p><button class="btn fill" type="submit">' + t('Save setup') + '</button></form>';
+}
+
+function openForm(title, body, saveLabel, onSave, onDelete) {
+  const d = $('dlg');
+  d.innerHTML = '<form><h2>' + title + '</h2>' + body + '<p class="err" role="alert"></p><div class="acts">' + (onDelete ? '<button type="button" class="btn danger" id="del">' + t('Delete') + '</button>' : '') + '<button type="button" class="btn text" id="cancel">' + t('Cancel') + '</button><button class="btn fill" type="submit">' + saveLabel + '</button></div></form>';
+  const f = d.querySelector('form');
+  $('cancel').onclick = function () { d.close(); };
+  const go = function (fn) {
+    const b = f.querySelectorAll('.acts button');
+    f.querySelector('.err').textContent = '';
+    b.forEach(function (x) { x.disabled = true; });
+    fn().then(function () { d.close(); }).catch(function (e) { b.forEach(function (x) { x.disabled = false; }); f.querySelector('.err').textContent = e.message; });
+  };
+  f.onsubmit = function (e) { e.preventDefault(); go(function () { return onSave(f); }); };
+  if (onDelete) $('del').onclick = function () {
+    if (this.dataset.sure) return go(onDelete);
+    this.dataset.sure = '1'; this.textContent = t('Tap again to delete');
+  };
+  d.showModal();
+  return f;
+}
+function saved(text) { return function (data) { D = data; render(); toast(t(text)); }; }
+function modeSelect(v) { return '<label>' + t('Paid by') + '<select name="mode">' + D.modes.map(function (m) { return '<option value="' + m + '"' + (m === v ? ' selected' : '') + '>' + t(m) + '</option>'; }).join('') + '</select></label>'; }
+function defaultDate() { return month === D.today.slice(0, 7) ? D.today : addMonths(month, 1) + '-01' > D.today ? D.today : new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)), 0)).toISOString().slice(0, 10); }
+
+function payForm(memberId, forMonth, receipt) {
+  if (!D.rates.length) { tab = 'setup'; render(); toast(t('First enter each flat’s monthly amount here.')); return; }
+  const old = receipt ? D.payments.filter(function (p) { return p.receipt === receipt; }) : [];
+  const base = receipt ? withoutReceipt(D, receipt) : D;
+  let chosen = old.map(function (p) { return p.month; }), typed = !!receipt, olderFirst = true, parts = [], problem = '';
+  const f = openForm(receipt ? t('Edit payment {x}', { x: esc(receipt) }) : t('Add payment'),
+    '<label>' + t('Member') + '<select name="member">' + D.members.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(dg(m.flat) + '. ' + nm(m)) + '</option>'; }).join('') + '</select></label>' +
+    '<label>' + t('Amount received (₹)') + '<input class="big" type="number" name="amount" step="0.01" min="0.01" required inputmode="decimal"></label>' +
+    '<div class="lab">' + t('Paying for') + '</div><div class="chips"></div><div class="split" aria-live="polite"></div>' +
+    '<div class="two"><label>' + t('Received on') + '<input type="date" name="date" required max="' + D.today + '" min="' + D.settings.startMonth + '-01"></label>' +
+    modeSelect(old[0] ? old[0].mode : 'Cash') + '</div><label>' + t('Note (optional)') + '<input name="note" maxlength="200"></label>',
+    t('Save payment'),
+    function (f) {
+      if (problem) return Promise.reject(new Error(problem));
+      return call('savePayment', token, { receipt: receipt || '', member: f.member.value, parts: parts, date: f.date.value, mode: f.mode.value, note: f.note.value }).then(saved('Payment saved'));
+    },
+    receipt ? function () { return call('deletePayment', token, receipt).then(saved('Payment deleted')); } : null);
+  const who = function () { return f.member.value; };
+  const showSplit = function () {
+    const box = f.querySelector('.split'), newest = chosen.slice().sort().pop() || '', open = openMonths(base, who());
+    const wanted = round2(chosen.reduce(function (s, m) { return s + dueLeft(base, who(), m); }, 0)), extra = round2(Number(f.amount.value) - wanted);
+    const older = open.some(function (m) { return m < newest && chosen.indexOf(m) < 0; });
+    box.hidden = !parts.length && !problem;
+    box.innerHTML = problem ? '<p class="err" style="margin:0">' + esc(problem) + '</p>' : '<h3>' + t('How {x} is adjusted', { x: rs(Number(f.amount.value)) }) + '</h3>' + parts.map(function (p) {
+      const rest = round2(dueLeft(base, who(), p.month) - p.amount);
+      return '<div class="ln">' + ml(p.month) + '<b>' + rs(p.amount) + '</b><span>' + (rest ? t('{x} still due', { x: rs(rest) }) : t('Paid in full')) + '</span></div>';
+    }).join('') + (extra > 0 && older ? '<div class="swap"><span>' + t('Extra {x} goes to', { x: rs(extra) }) + '</span><button type="button" data-first="1" aria-pressed="' + olderFirst + '">' + t('Older dues') + '</button><button type="button" data-first="" aria-pressed="' + !olderFirst + '">' + t('Next months') + '</button></div>' : '');
+  };
+  const split = function () {
+    const amount = round2(Number(f.amount.value) || 0);
+    problem = ''; parts = [];
+    if (amount > 0) try { parts = allocate(base, who(), chosen, amount, olderFirst); } catch (e) { problem = err(e.message); }
+    showSplit();
+  };
+  const fillAmount = function () { if (!typed) f.amount.value = round2(chosen.reduce(function (s, m) { return s + dueLeft(base, who(), m); }, 0)) || ''; split(); };
+  const chips = function () {
+    const list = openMonths(base, who());
+    chosen = chosen.filter(function (m) { return list.indexOf(m) >= 0; });
+    f.querySelector('.chips').innerHTML = list.map(function (m) { return '<button type="button" data-m="' + m + '" aria-pressed="' + (chosen.indexOf(m) >= 0) + '">' + short(m) + '</button>'; }).join('') || '<span class="hint">' + t('Nothing is due for this member.') + '</span>';
+    return list;
+  };
+  f.querySelector('.chips').onclick = function (e) {
+    const m = e.target.dataset.m;
+    if (!m) return;
+    chosen = chosen.indexOf(m) >= 0 ? chosen.filter(function (x) { return x !== m; }) : chosen.concat(m);
+    e.target.setAttribute('aria-pressed', chosen.indexOf(m) >= 0);
+    fillAmount();
+  };
+  f.querySelector('.split').onclick = function (e) {
+    if (e.target.dataset.first === undefined) return;
+    olderFirst = !!e.target.dataset.first; split();
+  };
+  f.amount.oninput = function () { typed = f.amount.value !== ''; split(); };
+  const pickMember = function () { chosen = [forMonth || month]; const list = chips(); if (!chosen.length && list.length) { chosen = [list[0]]; chips(); } fillAmount(); };
+  f.member.onchange = pickMember;
+  if (receipt) {
+    f.member.value = old[0].member; f.date.value = old[0].date; f.note.value = old[0].note; chips();
+    f.amount.value = round2(old.reduce(function (s, p) { return s + p.amount; }, 0));
+    parts = old.map(function (p) { return { month: p.month, amount: p.amount }; }); showSplit();
+  } else {
+    if (memberId) f.member.value = memberId;
+    f.date.value = defaultDate(); pickMember();
+  }
+}
+function expForm(id) {
+  const x = D.expenses.filter(function (e) { return e.id === id; })[0] || { date: defaultDate(), category: '', description: '', paidTo: '', amount: '', mode: 'Cash' };
+  const cats = ['Electricity', 'Water', 'Cleaning', 'Security', 'Lift', 'Repairs', 'Staff salary', 'Other'];
+  if (x.category && cats.indexOf(x.category) < 0) cats.push(x.category);
+  openForm(t(id ? 'Edit expense' : 'Add expense'),
+    '<label>' + t('What was it for') + '<input name="description" maxlength="200" required value="' + esc(x.description) + '"></label><div class="two"><label>' + t('Amount (₹)') + '<input type="number" name="amount" step="0.01" min="0.01" required inputmode="decimal" value="' + x.amount + '"></label><label>' + t('Date') + '<input type="date" name="date" required max="' + D.today + '" min="' + D.settings.startMonth + '-01" value="' + x.date + '"></label>' +
+    '<label>' + t('Category') + '<select name="category">' + cats.map(function (c) { return '<option value="' + esc(c) + '"' + (c === x.category ? ' selected' : '') + '>' + esc(t(c)) + '</option>'; }).join('') + '</select></label>' + modeSelect(x.mode) + '</div><label>' + t('Paid to (optional)') + '<input name="paidTo" maxlength="80" value="' + esc(x.paidTo) + '"></label>',
+    t('Save expense'),
+    function (f) { return call('saveExpense', token, { id: id || '', description: f.description.value, amount: f.amount.value, date: f.date.value, category: f.category.value, mode: f.mode.value, paidTo: f.paidTo.value }).then(saved('Expense saved')); },
+    id ? function () { return call('deleteExpense', token, id).then(saved('Expense deleted')); } : null);
+}
+function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; a.target = '_self'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+}
+function loadScript(path) {
+  return new Promise(function (ok, bad) {
+    const x = document.createElement('script');
+    x.src = 'https:/' + '/cdnjs.cloudflare.com/ajax/libs/' + path; x.onload = ok; x.onerror = bad; document.head.appendChild(x);
+  });
+}
+/* The browser draws the Bengali report, because it joins Bengali letters correctly. */
+async function bengaliPdf(which) {
+  if (!window.html2canvas) await loadScript('html2canvas/1.4.1/html2canvas.min.js');
+  if (!window.jspdf) await loadScript('jspdf/2.5.1/jspdf.umd.min.js');
+  const box = document.createElement('div'), W = 760, H = Math.floor(W * 273 / 186), scale = 2;
+  box.style.cssText = 'position:absolute;left:-9999px;top:0;width:' + W + 'px;background:#fff';
+  box.innerHTML = reportHtml(D, which, { t: t, month: ml, num: num, dg: dg, name: nm, title: D.settings.nameBn });
+  document.body.appendChild(box);
+  try {
+    if (document.fonts) await document.fonts.ready;
+    const top = box.getBoundingClientRect().top, total = Math.ceil(box.getBoundingClientRect().height);
+    const stops = [].map.call(box.querySelectorAll('tr,p'), function (x) { return Math.ceil(x.getBoundingClientRect().bottom - top); }).concat(total);
+    const all = await html2canvas(box, { scale: scale, backgroundColor: '#ffffff', logging: false });
+    const doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+    for (let from = 0, page = 0; from < total; page++) {
+      const fits = stops.filter(function (y) { return y > from && y <= from + H; });
+      const to = fits.length ? Math.max.apply(null, fits) : Math.min(total, from + H);
+      const c = document.createElement('canvas');
+      c.width = all.width; c.height = (to - from) * scale;
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(all, 0, -from * scale);
+      if (page) doc.addPage();
+      doc.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 12, 12, 186, 186 * (to - from) / W);
+      from = to;
+    }
+    saveBlob(doc.output('blob'), 'Maintenance-' + which + '-Bengali.pdf');
+  } finally { box.remove(); }
+}
+function pdf(btn) {
+  btn.disabled = true; btn.textContent = t('Preparing…');
+  const work = lang === 'bn' ? bengaliPdf(month).catch(function () { throw new Error(t('The report could not be made. Check the internet connection and try again.')); }) : call('getReportPdf', month).then(function (r) {
+    const raw = atob(r.base64), bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    saveBlob(new Blob([bytes], { type: 'application/pdf' }), r.name);
+  });
+  work.then(function () { toast(t('Report downloaded')); }).catch(function (e) { toast(e.message); }).then(function () { btn.disabled = false; btn.textContent = t('Download report'); });
+}
+
+document.addEventListener('click', function (e) {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const id = b.dataset.id;
+  switch (b.dataset.act) {
+    case 'tab': tab = id; render(); break;
+    case 'month': month = addMonths(month, Number(id)); render(); break;
+    case 'year': year = String(Number(year) + Number(id)); render(); break;
+    case 'pay': payForm(id, b.dataset.month); break;
+    case 'editpay': payForm('', '', id); break;
+    case 'exp': expForm(''); break;
+    case 'editexp': expForm(id); break;
+    case 'pdf': pdf(b); break;
+  }
+});
+$('auth').onclick = function () {
+  if (admin) { const old = token; signedOut(); call('logout', old).catch(function () {}); return; }
+  openForm(t('Admin sign in'), '<label>' + t('PIN') + '<input name="pin" type="password" inputmode="numeric" autocomplete="off" required></label>', t('Sign in'), function (f) {
+    return call('login', f.pin.value).then(function (k) { token = k; admin = true; store.set(k); if (D) render(); });
+  });
+};
+$('main').addEventListener('submit', function (e) {
+  if (e.target.id !== 'setup') return;
+  e.preventDefault();
+  const f = e.target, b = f.querySelector('[type=submit]'), err = f.querySelector('.err');
+  err.textContent = ''; b.disabled = true;
+  call('saveSetup', token, {
+    name: f.elements.name.value, nameBn: f.elements.nameBn.value, startMonth: f.elements.startMonth.value, opening: f.elements.opening.value, rateFrom: f.elements.rateFrom ? f.elements.rateFrom.value : '',
+    members: [].map.call(f.querySelectorAll('[data-member]'), function (r) { const i = r.querySelectorAll('input'); return { id: r.dataset.member, flat: i[0].value, name: i[1].value, nameBn: i[2].value, amount: i[3].value, old: i[4].value }; })
+  }).then(saved('Setup saved')).catch(function (x) { b.disabled = false; err.textContent = x.message; });
+});
+token = store.get();
+try { if (localStorage.getItem('mtLang') === 'bn') lang = 'bn'; } catch (e) {}
+$('lang').onclick = function () {
+  if (!D) return;
+  lang = lang === 'bn' ? 'en' : 'bn';
+  try { localStorage.setItem('mtLang', lang); } catch (e) {}
+  render();
+};
+Promise.all([call('getData'), token ? call('checkSession', token) : false]).then(function (r) {
+  D = r[0]; admin = r[1]; if (!admin) { token = ''; store.set(''); } render();
+}).catch(function (e) { $('load').textContent = t('The register could not load.') + ' ' + e.message; });
+</script>
+</body>
+</html>
