@@ -236,7 +236,7 @@ const BN = {
   'Cash': 'নগদ', 'UPI': 'ইউপিআই', 'Bank transfer': 'ব্যাঙ্ক ট্রান্সফার', 'Cheque': 'চেক',
   'Electricity': 'বিদ্যুৎ', 'Water': 'জল', 'Cleaning': 'সাফাই', 'Security': 'নিরাপত্তা', 'Lift': 'লিফট', 'Repairs': 'মেরামত', 'Staff salary': 'কর্মীর বেতন', 'Other': 'অন্যান্য',
   'Payment saved': 'পেমেন্ট সেভ হয়েছে', 'Payment deleted': 'পেমেন্ট মোছা হয়েছে', 'Expense saved': 'খরচ সেভ হয়েছে', 'Expense deleted': 'খরচ মোছা হয়েছে', 'Setup saved': 'সেটআপ সেভ হয়েছে',
-  'First enter each flat’s monthly amount here.': 'আগে এখানে প্রতিটি ফ্ল্যাটের মাসিক টাকা লিখুন।', 'Your sign-in has expired. Sign in again.': 'সাইন ইনের মেয়াদ শেষ। আবার সাইন ইন করুন।', 'The register could not load.': 'হিসাব খোলা গেল না।',
+  'First enter each flat’s monthly amount here.': 'আগে এখানে প্রতিটি ফ্ল্যাটের মাসিক টাকা লিখুন।', 'Your sign-in has expired. Sign in again.': 'সাইন ইনের মেয়াদ শেষ। আবার সাইন ইন করুন।', 'Try again': 'আবার চেষ্টা করুন', 'Could not reach Google. Check the internet connection and try again.': 'গুগলের সঙ্গে যোগাযোগ করা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।', 'The register could not load.': 'হিসাব খোলা গেল না।',
   'The report could not be made. Check the internet connection and try again.': 'রিপোর্ট তৈরি করা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।',
   'That PIN is not right.': 'পিন ঠিক নয়।', 'Too many wrong attempts. Try again in 15 minutes.': 'অনেকবার ভুল পিন দেওয়া হয়েছে। ১৫ মিনিট পরে চেষ্টা করুন।', 'No PIN is set yet. Set it from the Maintenance menu in the Google Sheet.': 'এখনও পিন ঠিক করা হয়নি। গুগল শিটের Maintenance মেনু থেকে পিন ঠিক করুন।',
   'Enter an amount above zero.': 'শূন্যের বেশি টাকা লিখুন।', 'The date cannot be in the future.': 'ভবিষ্যতের তারিখ দেওয়া যাবে না।', 'Choose a valid date.': 'ঠিক তারিখ দিন।', 'Write what the expense was for.': 'কীসের খরচ তা লিখুন।',
@@ -267,11 +267,43 @@ const store = {
   get: function () { try { return localStorage.getItem('mtToken') || ''; } catch (e) { return ''; } },
   set: function (v) { try { v ? localStorage.setItem('mtToken', v) : localStorage.removeItem('mtToken'); } catch (e) {} }
 };
+const SERVER = 'https://script.google.com/macros/s/AKfycbwJbd8I4w84RDXMyso7vZDJltbuwmiJAn214Qx931W9hNdJ3lgyZpW1tkHSWeuX7eFR/exec';
+let useForm = /[?&]via=form/.test(location.search);
+function newId() { const a = new Uint8Array(16); crypto.getRandomValues(a); return [].map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+function sendFetch(body) {
+  const stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 45000);
+  return fetch(SERVER, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, signal: stop.signal })
+    .then(function (r) { return r.json(); }).finally(function () { clearTimeout(timer); });
+}
+/* Second route, for phones that refuse the reply above: a form sent to a hidden frame, which hands the reply back as a message. */
+function sendForm(id, body) {
+  return new Promise(function (ok, bad) {
+    const frame = document.createElement('iframe'), form = document.createElement('form'), field = document.createElement('input');
+    frame.name = 'f' + id; frame.title = ''; frame.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;border:0';
+    form.method = 'post'; form.action = SERVER; form.target = frame.name; form.style.display = 'none';
+    field.type = 'hidden'; field.name = 'payload'; field.value = body; form.appendChild(field);
+    const end = function () { clearTimeout(timer); window.removeEventListener('message', hear); frame.remove(); form.remove(); };
+    const hear = function (e) {
+      if (!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin) || !e.data || e.data.id !== id) return;
+      end();
+      try { ok(JSON.parse(e.data.text)); } catch (x) { bad(x); }
+    };
+    const timer = setTimeout(function () { end(); bad(new Error('no reply')); }, 45000);
+    window.addEventListener('message', hear);
+    document.body.appendChild(frame); document.body.appendChild(form); form.submit();
+  });
+}
+function send(name, args) {
+  const id = newId(), body = JSON.stringify({ id: id, fn: name, args: args });
+  const form = function () {
+    return sendForm(id, body).catch(function () { throw new Error('Could not reach Google. Check the internet connection and try again.'); });
+  };
+  if (useForm) return form();
+  return sendFetch(body).catch(function () { return form().then(function (r) { useForm = true; return r; }); });
+}
 function call(name) {
   const args = [].slice.call(arguments, 1);
-  return fetch('https://script.google.com/macros/s/AKfycbwJbd8I4w84RDXMyso7vZDJltbuwmiJAn214Qx931W9hNdJ3lgyZpW1tkHSWeuX7eFR/exec', {
-    method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: name, args: args })
-  }).then(function (r) { return r.json(); }).then(function (r) {
+  return send(name, args).then(function (r) {
     if (!r.ok) throw new Error(r.error);
     return r.value;
   }).catch(function (e) {
@@ -552,7 +584,10 @@ $('lang').onclick = function () {
 };
 Promise.all([call('getData'), token ? call('checkSession', token) : false]).then(function (r) {
   D = r[0]; admin = r[1]; if (!admin) { token = ''; store.set(''); } render();
-}).catch(function (e) { $('load').textContent = t('The register could not load.') + ' ' + e.message; });
+}).catch(function (e) { const box = $('load'), again = document.createElement('button');
+  box.textContent = t('The register could not load.') + ' ' + e.message;
+  again.className = 'btn fill'; again.textContent = t('Try again'); again.style.cssText = 'display:block;margin-top:14px';
+  again.onclick = function () { location.reload(); }; box.appendChild(again); });
 </script>
 </body>
 </html>
